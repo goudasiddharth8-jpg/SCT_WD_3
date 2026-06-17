@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tic Tac Toe – Match History</title>
+  <meta name="description" content="View and manage your Tic Tac Toe match history archive."/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ---- HISTORY PAGE ---- */
+    main.history-main {
+      flex: 1;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 0;
+    }
+
+    /* Page heading */
+    .history-heading {
+      margin-bottom: 28px;
+      transform: rotate(-0.4deg);
+      position: relative;
+    }
+    .history-heading h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .history-heading p {
+      font-size: 14px;
+      color: var(--outline);
+      font-style: italic;
+    }
+    .history-heading .icon-bg {
+      position: absolute;
+      top: -8px; left: -10px;
+      font-size: 72px;
+      opacity: 0.08;
+      color: var(--primary);
+    }
+
+    /* Notebook card */
+    .notebook-card {
+      background: var(--surface-white);
+      border: 2.5px solid var(--primary);
+      box-shadow: 5px 5px 0 rgba(30,30,30,0.12);
+      border-radius: 4px;
+      padding: 24px 20px 24px 36px;
+      position: relative;
+      overflow: hidden;
+      transform: rotate(-0.6deg);
+    }
+
+    /* Binding holes */
+    .binding-holes {
+      position: absolute;
+      left: 10px; top: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      padding: 20px 0;
+    }
+    .hole {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--outline-variant);
+      opacity: 0.35;
+    }
+
+    /* Entries */
+    .history-entries { display: flex; flex-direction: column; gap: 0; }
+
+    .history-entry {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1.5px dashed var(--outline-variant);
+      transition: background var(--transition);
+      border-radius: 4px;
+    }
+    .history-entry:last-child { border-bottom: none; }
+    .history-entry:hover .entry-text { transform: scale(1.03); }
+
+    .entry-info { display: flex; flex-direction: column; gap: 2px; }
+    .entry-text {
+      font-size: 20px;
+      font-weight: 700;
+      transition: transform var(--transition);
+      transform-origin: left center;
+    }
+    .entry-text.win-x  { color: var(--secondary); }
+    .entry-text.win-o  { color: var(--tertiary-container); }
+    .entry-text.draw   { color: var(--outline); }
+    .entry-date {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--outline);
+    }
+
+    .entry-badge {
+      width: 44px; height: 44px;
+      border: 2.5px solid var(--primary);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      background: var(--surface-white);
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+    .history-entry:hover .entry-badge { transform: rotate(-8deg); }
+    .entry-badge.x  { color: var(--secondary); }
+    .entry-badge.o  { color: var(--tertiary-container); }
+    .entry-badge.draw { color: var(--outline); font-size: 18px; }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 48px 0;
+      opacity: 0.45;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .empty-state .material-symbols-outlined { font-size: 64px; }
+    .empty-state p { font-size: 16px; font-style: italic; }
+
+    /* Summary bar */
+    .summary-bar {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .summary-chip {
+      padding: 8px 18px;
+      border: 2px solid var(--outline);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--on-bg);
+      background: var(--surface-white);
+    }
+    .summary-chip .val { margin-left: 6px; font-size: 16px; }
+    .summary-chip.x-chip { border-color: var(--secondary); }
+    .summary-chip.x-chip .val { color: var(--secondary); }
+    .summary-chip.o-chip { border-color: var(--tertiary-container); }
+    .summary-chip.o-chip .val { color: var(--tertiary-container); }
+
+    /* Clear button */
+    .clear-btn-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 28px;
+    }
+    .clear-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 24px;
+      background: transparent;
+      color: var(--error);
+      border: 2.5px solid var(--error);
+      box-shadow: 4px 4px 0 rgba(186,26,26,0.2);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      transform: rotate(1deg);
+    }
+    .clear-btn:hover  { background: var(--error-container); transform: rotate(1deg) scale(1.04); }
+    .clear-btn:active { transform: translate(3px,3px) rotate(1deg); box-shadow: 0 0 0; }
+
+    /* Decorative brush */
+    .deco-brush {
+      text-align: center;
+      opacity: 0.08;
+      padding: 16px 0 0;
+    }
+    .deco-brush .material-symbols-outlined { font-size: 80px; }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <a class="header-brand" href="index.html">
+    <span class="material-symbols-outlined">edit</span>
+    <h1>Tic Tac Toe</h1>
+  </a>
+  <span class="material-symbols-outlined header-icon" id="dark-toggle-header" title="Toggle dark mode"></span>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main class="history-main">
+
+  <!-- Heading -->
+  <div class="history-heading">
+    <span class="material-symbols-outlined icon-bg">history</span>
+    <h2>Match Log</h2>
+    <p>The archives of your epic scribbles…</p>
+  </div>
+
+  <!-- Summary chips -->
+  <div class="summary-bar" id="summary-bar">
+    <!-- filled by JS -->
+  </div>
+
+  <!-- Notebook card -->
+  <div class="notebook-card" id="notebook-card">
+    <div class="binding-holes" id="binding-holes">
+      <!-- filled by JS -->
+    </div>
+    <div class="history-entries" id="history-entries">
+      <!-- filled by JS -->
+    </div>
+  </div>
+
+  <!-- Clear button -->
+  <div class="clear-btn-wrap">
+    <button class="clear-btn" onclick="clearHistory()">
+      <span class="material-symbols-outlined" style="font-size:18px;">delete_sweep</span>
+      Clear History
+    </button>
+  </div>
+
+  <!-- Decorative -->
+  <div class="deco-brush">
+    <span class="material-symbols-outlined">brush</span>
+  </div>
+
+</main>
+
+<div class="nav-spacer"></div>
+
+<!-- ===== BOTTOM NAV ===== -->
+<nav class="bottom-nav">
+  <a class="nav-item" href="index.html">
+    <span class="material-symbols-outlined">grid_view</span>
+    <span>Play</span>
+  </a>
+  <a class="nav-item active" href="history.html">
+    <span class="material-symbols-outlined">history</span>
+    <span>History</span>
+  </a>
+  <a class="nav-item" href="settings.html">
+    <span class="material-symbols-outlined">settings</span>
+    <span>Settings</span>
+  </a>
+</nav>
+
+<script>
+  /* Dark mode */
+  (function() {
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.documentElement.classList.add('dark');
+    }
+  })();
+  document.getElementById('dark-toggle-header').addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('darkMode', isDark);
+  });
+
+  /* ---- Load history ---- */
+  function loadHistory() {
+    const history    = JSON.parse(localStorage.getItem('gameHistory') || '[]');
+    const scoreX     = parseInt(localStorage.getItem('scoreX') || '0');
+    const scoreO     = parseInt(localStorage.getItem('scoreO') || '0');
+    const totalGames = history.length;
+
+    /* Summary */
+    const summaryBar = document.getElementById('summary-bar');
+    summaryBar.innerHTML = `
+      <div class="summary-chip">Games <span class="val">${totalGames}</span></div>
+      <div class="summary-chip x-chip">X Wins <span class="val">${scoreX}</span></div>
+      <div class="summary-chip o-chip">O Wins <span class="val">${scoreO}</span></div>
+    `;
+
+    /* Binding holes */
+    const holes = document.getElementById('binding-holes');
+    const holeCount = Math.max(4, Math.min(8, Math.ceil(history.length / 2)));
+    holes.innerHTML = Array(holeCount).fill('<div class="hole"></div>').join('');
+
+    /* Entries */
+    const container = document.getElementById('history-entries');
+    if (history.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <span class="material-symbols-outlined">edit_off</span>
+          <p>The ink has faded. No matches recorded.</p>
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = history.map((entry, idx) => {
+      const date    = new Date(entry.date);
+      const dateStr = date.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+      const timeStr = date.toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit' });
+
+      let cls  = 'draw', badge = '⚖', badgeCls = 'draw';
+      if (entry.result.includes('X')) { cls = 'win-x'; badge = 'X'; badgeCls = 'x'; }
+      if (entry.result.includes('O')) { cls = 'win-o'; badge = 'O'; badgeCls = 'o'; }
+
+      const rotate = [2,-3,4,-1,3,-2,1,-4][idx % 8];
+
+      return `
+        <div class="history-entry">
+          <div class="entry-info">
+            <span class="entry-text ${cls}">${entry.result}</span>
+            <span class="entry-date">${dateStr} · ${timeStr}</span>
+          </div>
+          <div class="entry-badge ${badgeCls}" style="transform:rotate(${rotate}deg)">${badge}</div>
+        </div>`;
+    }).join('');
+  }
+
+  loadHistory();
+
+  /* ---- Clear history ---- */
+  function clearHistory() {
+    if (!confirm('Are you sure you want to tear these pages out? Your match history will be lost forever!')) return;
+
+    const card = document.getElementById('notebook-card');
+    card.style.transition = 'transform 0.5s cubic-bezier(0.68,-0.55,0.265,1.55), opacity 0.4s ease';
+    card.style.transform  = 'translateY(80px) rotate(8deg)';
+    card.style.opacity    = '0';
+
+    setTimeout(() => {
+      localStorage.removeItem('gameHistory');
+      localStorage.setItem('scoreX', '0');
+      localStorage.setItem('scoreO', '0');
+      card.style.transition = 'transform 0.5s ease, opacity 0.4s ease';
+      card.style.transform  = 'translateY(0) rotate(-0.6deg)';
+      card.style.opacity    = '1';
+      loadHistory();
+    }, 500);
+  }
+</script>
+</body>
+</html>

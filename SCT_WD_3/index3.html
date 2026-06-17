@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Tic Tac Toe - Settings</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        .doodle-border {
+            border-style: solid;
+            border-width: 2px;
+            border-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 2Q25 5 50 2Q75 -1 98 2Q101 25 98 50Q95 75 98 98Q75 95 50 98Q25 101 2 98Q-1 75 2 50Q5 25 2 2Z' stroke='%231e1e1e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 10;
+        }
+
+        .paper-texture {
+            background-color: #f9f9f9;
+            background-image:
+                radial-gradient(#d1d1d1 0.5px, transparent 0.5px),
+                radial-gradient(#d1d1d1 0.5px, #f9f9f9 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+
+        .sketch-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(30, 30, 30, 0.2);
+        }
+
+        .rough-line {
+            height: 3px;
+            background: #1e1e1e;
+            mask-image: url("data:image/svg+xml,%3Csvg width='200' height='10' viewBox='0 0 200 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 5Q50 2 100 5Q150 8 200 5' stroke='black' stroke-width='5' fill='none'/%3E%3C/svg%3E");
+            width: 100%;
+        }
+
+        .rotate-sketch {
+            transform: rotate(-0.5deg);
+        }
+
+        .rotate-sketch-alt {
+            transform: rotate(0.8deg);
+        }
+
+        /* Custom slider appearance */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #1e1e1e;
+            border-radius: 2px;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #f9f9f9;
+            border: 3px solid #1e1e1e;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -10px;
+            box-shadow: 2px 2px 0px #1e1e1e;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#450007",
+                        "surface-container-low": "#f3f3f3",
+                        "primary-fixed": "#e4e2e1",
+                        "on-tertiary-container": "#ff6b6b",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f9f9f9",
+                        "on-primary-container": "#9c9b9b",
+                        "inverse-surface": "#2f3131",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#c8c6c6",
+                        "on-secondary-container": "#003e73",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-tertiary-fixed": "#410006",
+                        "tertiary-fixed": "#ffdad8",
+                        "on-primary-fixed-variant": "#474747",
+                        "surface-variant": "#e2e2e2",
+                        "background": "#f9f9f9",
+                        "on-secondary-fixed": "#001c39",
+                        "on-primary-fixed": "#1b1c1c",
+                        "outline": "#747878",
+                        "on-surface-variant": "#444748",
+                        "primary-container": "#333333",
+                        "secondary-fixed": "#d4e3ff",
+                        "surface-tint": "#5f5e5e",
+                        "inverse-on-surface": "#f1f1f1",
+                        "tertiary-fixed-dim": "#ffb3b0",
+                        "surface-container-high": "#e8e8e8",
+                        "secondary": "#0060ac",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#1e1e1e",
+                        "surface-container": "#eeeeee",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#c8c6c6",
+                        "tertiary-container": "#6d0010",
+                        "secondary-fixed-dim": "#a4c9ff",
+                        "secondary-container": "#68abff",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c4c7c7",
+                        "on-secondary-fixed-variant": "#004883",
+                        "on-tertiary-fixed-variant": "#8c1520",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#1a1c1c",
+                        "surface": "#f9f9f9",
+                        "surface-dim": "#dadada",
+                        "on-background": "#1a1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "base": "8px",
+                        "grid-square": "minmax(80px, 1fr)",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Bricolage Grotesque"],
+                        "headline-lg-mobile": ["Bricolage Grotesque"],
+                        "headline-xl": ["Bricolage Grotesque"],
+                        "label-sm": ["Bricolage Grotesque"],
+                        "label-lg": ["Bricolage Grotesque"],
+                        "body-md": ["Bricolage Grotesque"],
+                        "headline-lg": ["Bricolage Grotesque"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.5", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen paper-texture">
+    <!-- TopAppBar -->
+    <header
+        class="w-full top-0 bg-surface dark:bg-background border-b-2 border-primary dark:border-outline flex justify-between items-center px-margin-mobile py-4 z-50">
+        <div
+            class="flex items-center gap-2 hover:rotate-1 hover:scale-105 transition-transform active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer">
+            <span class="material-symbols-outlined text-primary dark:text-on-background">edit</span>
+            <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary dark:text-on-background">
+                Tic Tac Toe</h1>
+        </div>
+        <div
+            class="hover:rotate-1 hover:scale-105 transition-transform active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer">
+            <span class="material-symbols-outlined text-primary dark:text-on-background">kettle</span>
+        </div>
+    </header>
+    <main class="max-w-md mx-auto px-margin-mobile pt-8 pb-32">
+        <!-- Settings Section -->
+        <section class="space-y-10">
+            <!-- Dark Mode Toggle -->
+            <div
+                class="rotate-sketch bg-white border-2 border-primary p-6 sketch-shadow flex items-center justify-between">
+                <div class="flex flex-col">
+                    <span class="font-headline-lg text-2xl">Dark Mode</span>
+                    <span class="text-label-sm text-outline">Switch your ink style</span>
+                </div>
+                <button
+                    class="relative inline-flex h-10 w-20 items-center justify-center rounded-full border-2 border-primary bg-surface transition-colors focus:outline-none overflow-hidden"
+                    id="themeToggle">
+                    <div class="absolute left-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-primary bg-primary text-white transition-all duration-300"
+                        id="toggleKnob">
+                        <span class="material-symbols-outlined text-[18px]">dark_mode</span>
+                    </div>
+                </button>
+            </div>
+            <!-- Difficulty Slider -->
+            <div class="rotate-sketch-alt bg-white border-2 border-primary p-6 sketch-shadow space-y-6">
+                <div class="flex flex-col">
+                    <span class="font-headline-lg text-2xl">Difficulty</span>
+                    <span class="text-label-sm text-outline">How sharp is the AI?</span>
+                </div>
+                <div class="px-2">
+                    <input class="w-full" id="diffSlider" max="2" min="0" step="1" type="range" value="1" />
+                    <div class="flex justify-between mt-4 text-primary">
+                        <span class="font-label-lg px-2 border-b-2 border-dashed border-primary">Easy</span>
+                        <span class="font-label-lg px-2 border-b-2 border-dashed border-primary">Medium</span>
+                        <span class="font-label-lg px-2 border-b-2 border-dashed border-primary">Impossible</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Sound & Haptics (Extra context) -->
+            <div class="rotate-sketch bg-white border-2 border-primary p-6 sketch-shadow space-y-4">
+                <div class="flex items-center justify-between py-2 border-b border-dashed border-outline-variant">
+                    <span class="font-body-lg">Scribble Sounds</span>
+                    <span class="material-symbols-outlined text-primary cursor-pointer"
+                        style="font-variation-settings: 'FILL' 1;">check_box</span>
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-dashed border-outline-variant">
+                    <span class="font-body-lg">Paper Vibration</span>
+                    <span class="material-symbols-outlined text-primary cursor-pointer">check_box_outline_blank</span>
+                </div>
+            </div>
+            <!-- Credits Section -->
+            <div class="flex flex-col items-center justify-center pt-6 space-y-4">
+                <div class="text-center">
+                    <h3 class="font-headline-lg-mobile text-xl mb-1">Credits</h3>
+                    <div class="rough-line mb-4 opacity-30"></div>
+                    <p class="font-body-md text-primary">Hand-crafted by <span
+                            class="font-bold underline decoration-wavy">Doodle Design</span></p>
+                </div>
+                <!-- Small illustrative element -->
+                <div class="w-24 h-24 mt-4 opacity-50 grayscale">
+                    <img alt="Pencil sketch illustration" class="w-full h-full object-contain"
+                        data-alt="A highly detailed hand-drawn charcoal sketch of a classic wooden pencil laying on a piece of textured white paper. The sketch features rough, expressive hatching and cross-hatching to define shadows and wood grain. The scene is lit by soft, directional light coming from the side, creating a clear shadow on the paper's surface. The aesthetic is raw, artistic, and emphasizes the tactile quality of traditional drawing tools."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDscQy0n0VV1jpfGVxyDJxcn6iOVZNt4oFekSEP2ar1bwxIaq-ouOX_Za4A1-zUOkS-eVCEtS3RqjWQjkraa8RLjHspavLZRqQ2wppQCogVzdW4COybMrJktNVkkPi0s-iU3JI_Cxw14B0TP-4QC_DmaJyCjI-pIXMbwOJ53h0z1Y-GPzDocBKE4RPnVEe1yRliED8shAWKzlBR_5w6ACKahY7Hc-MPeggBy_nlZN954ED5yrmpJ3eCUOSgreHXbZO7zJ6p0UeEcMgr" />
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- BottomNavBar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full flex justify-around items-center px-margin-mobile pb-4 pt-2 bg-surface dark:bg-background border-t-2 border-primary dark:border-outline z-50">
+        <!-- Play -->
+        <a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-low transition-colors active:scale-95 transition-transform duration-100 p-2"
+            href="#">
+            <span class="material-symbols-outlined">grid_view</span>
+            <span class="font-label-sm text-label-sm">Play</span>
+        </a>
+        <!-- History -->
+        <a class="flex flex-col items-center justify-center text-outline dark:text-outline-variant hover:bg-surface-container-high dark:hover:bg-surface-container-low transition-colors active:scale-95 transition-transform duration-100 p-2"
+            href="#">
+            <span class="material-symbols-outlined">history</span>
+            <span class="font-label-sm text-label-sm">History</span>
+        </a>
+        <!-- Settings (Active) -->
+        <a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-container font-bold scale-110 hover:bg-surface-container-high dark:hover:bg-surface-container-low transition-colors active:scale-95 transition-transform duration-100 p-2"
+            href="#">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+            <span class="font-label-sm text-label-sm">Settings</span>
+        </a>
+    </nav>
+    <script>
+        // Dark Mode Toggle Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const toggleKnob = document.getElementById('toggleKnob');
+        let isDarkMode = false;
+
+        themeToggle.addEventListener('click', () => {
+            isDarkMode = !isDarkMode;
+            document.documentElement.classList.toggle('dark');
+
+            if (isDarkMode) {
+                toggleKnob.style.transform = 'translateX(40px)';
+                toggleKnob.innerHTML = '<span class="material-symbols-outlined text-[18px]">light_mode</span>';
+            } else {
+                toggleKnob.style.transform = 'translateX(0)';
+                toggleKnob.innerHTML = '<span class="material-symbols-outlined text-[18px]">dark_mode</span>';
+            }
+        });
+
+        // Difficulty Slider Logic (Micro-interaction)
+        const diffSlider = document.getElementById('diffSlider');
+        diffSlider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            const labels = document.querySelectorAll('.font-label-lg');
+            labels.forEach((label, idx) => {
+                if (idx == val) {
+                    label.classList.add('bg-primary-fixed', 'font-extrabold', 'scale-110');
+                } else {
+                    label.classList.remove('bg-primary-fixed', 'font-extrabold', 'scale-110');
+                }
+            });
+        });
+
+        // Initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            // Set Medium as default visual state for labels
+            document.querySelectorAll('.font-label-lg')[1].classList.add('bg-primary-fixed', 'font-extrabold', 'scale-110');
+        });
+    </script>
+</body>
+
+</html>

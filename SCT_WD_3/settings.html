@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tic Tac Toe – Settings</title>
+  <meta name="description" content="Customize your Tic Tac Toe experience — dark mode, difficulty, sounds and more."/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ---- SETTINGS PAGE ---- */
+    main.settings-main {
+      flex: 1;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 0;
+    }
+
+    /* Page heading */
+    .settings-heading {
+      margin-bottom: 28px;
+    }
+    .settings-heading h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .settings-heading p {
+      font-size: 14px;
+      color: var(--outline);
+      font-style: italic;
+    }
+
+    /* Setting section cards */
+    .setting-card {
+      background: var(--surface-white);
+      border: 2.5px solid var(--primary);
+      box-shadow: 4px 4px 0 rgba(30,30,30,0.15);
+      border-radius: 4px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    .setting-card:nth-child(1) { transform: rotate(-0.5deg); }
+    .setting-card:nth-child(2) { transform: rotate(0.7deg); }
+    .setting-card:nth-child(3) { transform: rotate(-0.4deg); }
+
+    .setting-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .setting-subtitle {
+      font-size: 12px;
+      color: var(--outline);
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    /* Toggle row */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Toggle switch */
+    .toggle-switch {
+      position: relative;
+      width: 64px; height: 32px;
+      border: 2.5px solid var(--primary);
+      border-radius: 999px;
+      background: var(--surface-container);
+      cursor: pointer;
+      transition: background 0.25s ease;
+      flex-shrink: 0;
+    }
+    .toggle-switch.on { background: var(--secondary); border-color: var(--secondary); }
+    .toggle-knob {
+      position: absolute;
+      top: 2px; left: 2px;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), background 0.25s ease;
+    }
+    .toggle-switch.on .toggle-knob {
+      transform: translateX(32px);
+      background: #fff;
+    }
+    .toggle-knob .material-symbols-outlined { font-size: 14px; color: #fff; }
+    .toggle-switch.on .toggle-knob .material-symbols-outlined { color: var(--secondary); }
+
+    /* Difficulty slider */
+    .diff-section { margin-top: 4px; }
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+      margin: 8px 0;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--surface-white);
+      border: 3px solid var(--primary);
+      box-shadow: 2px 2px 0 var(--primary);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type=range]::-webkit-slider-thumb:active { transform: scale(1.2); }
+    input[type=range]::-moz-range-thumb {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--surface-white);
+      border: 3px solid var(--primary);
+      cursor: pointer;
+    }
+
+    .diff-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+    .diff-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--outline);
+      padding: 4px 8px;
+      border-bottom: 2px dashed var(--outline-variant);
+      transition: all 0.2s ease;
+      border-radius: 3px;
+    }
+    .diff-label.active {
+      color: var(--primary);
+      background: var(--surface-highest);
+      border-bottom-color: var(--primary);
+      transform: scale(1.1);
+    }
+
+    /* Checkbox rows */
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--outline-variant);
+      cursor: pointer;
+      transition: background var(--transition);
+      border-radius: 4px;
+    }
+    .checkbox-row:last-child { border-bottom: none; }
+    .checkbox-row:hover { background: var(--surface-low); padding-left: 6px; }
+    .checkbox-row .label-text { font-size: 16px; font-weight: 500; color: var(--on-bg); }
+    .checkbox-row .material-symbols-outlined { color: var(--primary); font-size: 26px; cursor: pointer; }
+    .checkbox-row .material-symbols-outlined.checked {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      color: var(--secondary);
+    }
+
+    /* Credits */
+    .credits-section {
+      text-align: center;
+      padding: 24px 0 0;
+    }
+    .credits-section h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .rough-line {
+      height: 3px;
+      background: var(--primary);
+      opacity: 0.2;
+      mask-image: url("data:image/svg+xml,%3Csvg width='200' height='10' viewBox='0 0 200 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 5Q50 2 100 5Q150 8 200 5' stroke='black' stroke-width='5' fill='none'/%3E%3C/svg%3E");
+      width: 80%;
+      margin: 0 auto 14px;
+    }
+    .credits-section p { font-size: 14px; color: var(--on-bg); }
+    .credits-section .wavy { font-weight: 800; text-decoration: underline; text-decoration-style: wavy; }
+
+    /* Pencil illustration placeholder */
+    .pencil-art {
+      width: 80px; height: 80px;
+      margin: 16px auto 0;
+      opacity: 0.5;
+      filter: grayscale(1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+      color: var(--primary);
+    }
+
+    /* Reset scores */
+    .reset-scores-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 2px solid var(--outline);
+      color: var(--outline);
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all var(--transition);
+      margin: 0 auto;
+      margin-top: 10px;
+    }
+    .reset-scores-btn:hover {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-container);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <a class="header-brand" href="index.html">
+    <span class="material-symbols-outlined">edit</span>
+    <h1>Tic Tac Toe</h1>
+  </a>
+  <span class="material-symbols-outlined header-icon" id="dark-toggle-header" title="Toggle dark mode"></span>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main class="settings-main">
+
+  <div class="settings-heading">
+    <h2>Settings</h2>
+    <p>Adjust your ink and paper preferences</p>
+  </div>
+
+  <!-- Dark Mode -->
+  <div class="setting-card">
+    <div class="toggle-row">
+      <div>
+        <div class="setting-title">Dark Mode</div>
+        <div class="setting-subtitle">Switch your ink style</div>
+      </div>
+      <div class="toggle-switch" id="dark-toggle" onclick="toggleDark()">
+        <div class="toggle-knob" id="dark-knob">
+          <span class="material-symbols-outlined">dark_mode</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Difficulty -->
+  <div class="setting-card">
+    <div class="setting-title">Difficulty</div>
+    <div class="setting-subtitle">How sharp is the AI opponent?</div>
+    <div class="diff-section">
+      <input type="range" id="diff-slider" min="0" max="2" step="1" value="1"/>
+      <div class="diff-labels">
+        <span class="diff-label" data-idx="0">Easy</span>
+        <span class="diff-label active" data-idx="1">Medium</span>
+        <span class="diff-label" data-idx="2">Impossible</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sound & Extras -->
+  <div class="setting-card">
+    <div class="setting-title">Extras</div>
+    <div class="setting-subtitle">Fine-tune your experience</div>
+    <div class="checkbox-row" id="sound-row" onclick="toggleCheckbox('sound')">
+      <span class="label-text">Scribble Sounds</span>
+      <span class="material-symbols-outlined checked" id="cb-sound">check_box</span>
+    </div>
+    <div class="checkbox-row" id="haptics-row" onclick="toggleCheckbox('haptics')">
+      <span class="label-text">Paper Vibration</span>
+      <span class="material-symbols-outlined" id="cb-haptics">check_box_outline_blank</span>
+    </div>
+    <div class="checkbox-row" id="animations-row" onclick="toggleCheckbox('animations')">
+      <span class="label-text">Doodle Animations</span>
+      <span class="material-symbols-outlined checked" id="cb-animations">check_box</span>
+    </div>
+  </div>
+
+  <!-- Reset Scores -->
+  <div style="text-align:center;">
+    <button class="reset-scores-btn" onclick="resetScores()">
+      <span class="material-symbols-outlined" style="font-size:18px;">scoreboard</span>
+      Reset All Scores
+    </button>
+  </div>
+
+  <!-- Credits -->
+  <div class="credits-section">
+    <h3>Credits</h3>
+    <div class="rough-line"></div>
+    <p>Hand-crafted by <span class="wavy">Doodle Design</span></p>
+    <div class="pencil-art">✏️</div>
+  </div>
+
+</main>
+
+<div class="nav-spacer"></div>
+
+<!-- ===== BOTTOM NAV ===== -->
+<nav class="bottom-nav">
+  <a class="nav-item" href="index.html">
+    <span class="material-symbols-outlined">grid_view</span>
+    <span>Play</span>
+  </a>
+  <a class="nav-item" href="history.html">
+    <span class="material-symbols-outlined">history</span>
+    <span>History</span>
+  </a>
+  <a class="nav-item active" href="settings.html">
+    <span class="material-symbols-outlined">settings</span>
+    <span>Settings</span>
+  </a>
+</nav>
+
+<script>
+  /* ============================================================
+     DARK MODE
+  ============================================================ */
+  let isDark = localStorage.getItem('darkMode') === 'true';
+
+  function applyDark(val) {
+    isDark = val;
+    document.documentElement.classList.toggle('dark', isDark);
+    localStorage.setItem('darkMode', isDark);
+
+    const sw   = document.getElementById('dark-toggle');
+    const knob = document.getElementById('dark-knob');
+    if (sw) {
+      sw.classList.toggle('on', isDark);
+      if (knob) {
+        knob.innerHTML = isDark
+          ? '<span class="material-symbols-outlined">light_mode</span>'
+          : '<span class="material-symbols-outlined">dark_mode</span>';
+      }
+    }
+  }
+
+  // Apply on load
+  applyDark(isDark);
+
+  function toggleDark() { applyDark(!isDark); }
+
+  // Header icon also toggles
+  const darkToggleHeader = document.getElementById('dark-toggle-header');
+  if (darkToggleHeader) {
+    darkToggleHeader.addEventListener('click', () => toggleDark());
+  }
+
+  /* ============================================================
+     DIFFICULTY
+  ============================================================ */
+  const slider     = document.getElementById('diff-slider');
+  const diffLabels = document.querySelectorAll('.diff-label');
+
+  function applyDiff(val) {
+    slider.value = val;
+    localStorage.setItem('difficulty', val);
+    diffLabels.forEach((l, i) => l.classList.toggle('active', i == val));
+  }
+
+  applyDiff(parseInt(localStorage.getItem('difficulty') || '1'));
+
+  slider.addEventListener('input', e => applyDiff(parseInt(e.target.value)));
+
+  /* ============================================================
+     CHECKBOXES
+  ============================================================ */
+  const checkboxState = JSON.parse(localStorage.getItem('checkboxes') || '{"sound":true,"haptics":false,"animations":true}');
+
+  function applyCheckbox(key) {
+    const el = document.getElementById(`cb-${key}`);
+    if (checkboxState[key]) {
+      el.textContent = 'check_box';
+      el.classList.add('checked');
+    } else {
+      el.textContent = 'check_box_outline_blank';
+      el.classList.remove('checked');
+    }
+  }
+
+  function toggleCheckbox(key) {
+    checkboxState[key] = !checkboxState[key];
+    localStorage.setItem('checkboxes', JSON.stringify(checkboxState));
+    applyCheckbox(key);
+  }
+
+  ['sound','haptics','animations'].forEach(applyCheckbox);
+
+  /* ============================================================
+     RESET SCORES
+  ============================================================ */
+  function resetScores() {
+    if (!confirm('Reset all scores and match history?')) return;
+    localStorage.setItem('scoreX', '0');
+    localStorage.setItem('scoreO', '0');
+    localStorage.removeItem('gameHistory');
+
+    // Visual feedback
+    const btn = document.querySelector('.reset-scores-btn');
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:18px;">check_circle</span> Done!';
+    btn.style.color = 'var(--secondary)';
+    btn.style.borderColor = 'var(--secondary)';
+    setTimeout(() => {
+      btn.innerHTML = orig;
+      btn.style.color = '';
+      btn.style.borderColor = '';
+    }, 2000);
+  }
+</script>
+</body>
+</html>
